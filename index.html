@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Rcodexs - Конструктор сайтов</title>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0,1" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Google Sans', 'Roboto', sans-serif;
+            background: #ffffff;
+            color: #202124;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            color: #1a73e8;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 500;
+            color: #5f6368;
+        }
+
+        .logo-text strong {
+            color: #1a73e8;
+        }
+
+        .nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #5f6368;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: #1a73e8;
+        }
+
+        .btn {
+            padding: 8px 24px;
+            border-radius: 24px;
+            font-family: inherit;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            background: transparent;
+        }
+
+        .btn-outline {
+            border: 1px solid #dadce0;
+            color: #1a73e8;
+        }
+
+        .btn-outline:hover {
+            background: #f1f3f4;
+            border-color: #1a73e8;
+        }
+
+        .btn-primary {
+            background: #1a73e8;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1557b0;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        .sidebar {
+            width: 280px;
+            background: #f8f9fa;
+            border-right: 1px solid #e0e0e0;
+            padding: 24px 16px;
+            position: sticky;
+            top: 70px;
+            height: calc(100vh - 70px);
+            overflow-y: auto;
+        }
+
+        .sidebar-section {
+            margin-bottom: 32px;
+        }
+
+        .sidebar-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #5f6368;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-item:hover {
+            background: #e8eaed;
+        }
+
+        .sidebar-item.active {
+            background: #e8f0fe;
+            color: #1a73e8;
+        }
+
+        .editor-area {
+            flex: 1;
+            padding: 24px 32px;
+            overflow-y: auto;
+            background: #ffffff;
+        }
+
+        .split-view {
+            display: flex;
+            gap: 20px;
+            height: calc(100vh - 200px);
+        }
+
+        .code-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #1e1e1e;
+        }
+
+        .code-header {
+            background: #2d2d2d;
+            padding: 12px 16px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #404040;
+        }
+
+        .code-header span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .code-editor {
+            flex: 1;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            padding: 16px;
+            border: none;
+            resize: none;
+            outline: none;
+            line-height: 1.6;
+        }
+
+        .preview-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .preview-header {
+            background: #f8f9fa;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+            font-weight: 500;
+        }
+
+        .preview-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: white;
+        }
+
+        .toolbar {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 12px 20px;
+            margin-bottom: 24px;
+            display: inline-flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .tool-group {
+            display: flex;
+            gap: 8px;
+            border-right: 1px solid #e0e0e0;
+            padding-right: 16px;
+        }
+
+        .tool-group:last-child {
+            border-right: none;
+        }
+
+        .tool-btn {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-weight: 500;
+            transition: all 0.2s;
+            color: #5f6368;
+        }
+
+        .tool-btn:hover {
+            background: #f1f3f4;
+        }
+
+        .canvas {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            min-height: 600px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .page-title {
+            font-size: 48px;
+            font-weight: 600;
+            border: none;
+            background: transparent;
+            width: 100%;
+            padding: 8px 0;
+            font-family: inherit;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .page-title:focus {
+            outline: none;
+            border-bottom-color: #1a73e8;
+        }
+
+        .blocks-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .block {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            transition: all 0.2s;
+            cursor: move;
+        }
+
+        .block:hover {
+            border-color: #1a73e8;
+            box-shadow: 0 2px 8px rgba(26,115,232,0.1);
+        }
+
+        .block:hover .block-actions {
+            opacity: 1;
+        }
+
+        .block-actions {
+            position: absolute;
+            top: -12px;
+            right: 12px;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            display: flex;
+            gap: 4px;
+            padding: 4px;
+            opacity: 0;
+            transition: opacity 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .block-action {
+            padding: 4px 8px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 16px;
+            font-size: 14px;
+        }
+
+        .block-action:hover {
+            background: #f1f3f4;
+        }
+
+        .block-action.delete:hover {
+            color: #d93025;
+        }
+
+        .text-block {
+            font-size: 16px;
+            line-height: 1.6;
+            min-height: 100px;
+            outline: none;
+        }
+
+        .text-block:focus {
+            background: #f8f9fa;
+        }
+
+        .image-block {
+            text-align: center;
+        }
+
+        .image-placeholder {
+            background: #f8f9fa;
+            border: 2px dashed #dadce0;
+            border-radius: 12px;
+            padding: 60px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .image-placeholder:hover {
+            border-color: #1a73e8;
+            background: #f1f3f4;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        .button-block {
+            text-align: center;
+        }
+
+        .custom-button {
+            display: inline-block;
+            padding: 12px 32px;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 24px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .share-link-container {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 16px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .share-link {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            background: white;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            .split-view {
+                flex-direction: column;
+            }
+            .page-title {
+                font-size: 32px;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-content">
+        <div class="logo" onclick="location.reload()">
+            <span class="material-symbols-outlined logo-icon">edit_square</span>
+            <div class="logo-text"><strong>Rcodexs</strong></div>
+        </div>
+        <div class="nav">
+            <a id="mySitesBtn">Мои сайты</a>
+            <a id="newSiteBtn">Создать сайт</a>
+            <a id="templatesBtn">Шаблоны</a>
+            <button class="btn btn-outline" id="previewBtn">Предпросмотр</button>
+            <button class="btn btn-primary" id="publishBtn">Опубликовать</button>
+        </div>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="sidebar">
+        <div class="sidebar-section">
+            <div class="sidebar-title">БЛОКИ</div>
+            <div class="sidebar-item" data-block-type="text">
+                <span class="material-symbols-outlined">text_fields</span>
+                <span>Текст</span>
+            </div>
+            <div class="sidebar-item" data-block-type="image">
+                <span class="material-symbols-outlined">image</span>
+                <span>Изображение</span>
+            </div>
+            <div class="sidebar-item" data-block-type="button">
+                <span class="material-symbols-outlined">smart_button</span>
+                <span>Кнопка</span>
+            </div>
+        </div>
+        
+        <div class="sidebar-section">
+            <div class="sidebar-title">СТИЛИ</div>
+            <div class="sidebar-item" data-theme="light">
+                <span class="material-symbols-outlined">light_mode</span>
+                <span>Светлая тема</span>
+            </div>
+            <div class="sidebar-item" data-theme="dark">
+                <span class="material-symbols-outlined">dark_mode</span>
+                <span>Тёмная тема</span>
+            </div>
+            <div class="sidebar-item" data-theme="colorful">
+                <span class="material-symbols-outlined">palette</span>
+                <span>Цветная тема</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">РЕЖИМЫ</div>
+            <div class="sidebar-item" id="visualModeBtn">
+                <span class="material-symbols-outlined">design_services</span>
+                <span>Визуальный режим</span>
+            </div>
+            <div class="sidebar-item" id="codeModeBtn">
+                <span class="material-symbols-outlined">code</span>
+                <span>Режим кода</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">ИМПОРТ/ЭКСПОРТ</div>
+            <div class="sidebar-item" id="exportCodeBtn">
+                <span class="material-symbols-outlined">download</span>
+                <span>Экспорт HTML</span>
+            </div>
+            <div class="sidebar-item" id="importCodeBtn">
+                <span class="material-symbols-outlined">upload</span>
+                <span>Импорт HTML</span>
+            </div>
+            <input type="file" id="importFile" accept=".html,.htm,.txt" style="display: none;">
+        </div>
+    </div>
+
+    <div class="editor-area">
+        <div class="toolbar">
+            <div class="tool-group">
+                <button class="tool-btn" id="addTextBlock">
+                    <span class="material-symbols-outlined">text_fields</span>
+                    Текст
+                </button>
+                <button class="tool-btn" id="addImageBlock">
+                    <span class="material-symbols-outlined">image</span>
+                    Изображение
+                </button>
+                <button class="tool-btn" id="addButtonBlock">
+                    <span class="material-symbols-outlined">smart_button</span>
+                    Кнопка
+                </button>
+            </div>
+            <div class="tool-group">
+                <button class="tool-btn" id="undoBtn">
+                    <span class="material-symbols-outlined">undo</span>
+                    Отменить
+                </button>
+                <button class="tool-btn" id="redoBtn">
+                    <span class="material-symbols-outlined">redo</span>
+                    Повторить
+                </button>
+            </div>
+            <div class="tool-group">
+                <button class="tool-btn" id="saveBtn">
+                    <span class="material-symbols-outlined">save</span>
+                    Сохранить
+                </button>
+            </div>
+        </div>
+
+        <div id="visualMode" class="canvas">
+            <div class="page-header">
+                <input type="text" class="page-title" id="pageTitle" placeholder="Название сайта">
+            </div>
+            <div class="blocks-container" id="blocksContainer"></div>
+            <div id="shareLinkContainer" style="display: none;" class="share-link-container">
+                <span class="material-symbols-outlined" style="color: #1a73e8;">share</span>
+                <input type="text" id="shareLink" class="share-link" readonly>
+                <button class="btn btn-primary" id="copyLinkBtn">Копировать ссылку</button>
+                <button class="btn btn-outline" id="openLinkBtn">Открыть сайт</button>
+            </div>
+        </div>
+
+        <div id="codeMode" style="display: none;" class="split-view">
+            <div class="code-panel">
+                <div class="code-header">
+                    <span>
+                        <span class="material-symbols-outlined" style="font-size: 20px;">code</span>
+                        HTML/CSS Редактор
+                    </span>
+                    <div>
+                        <button class="btn btn-outline" id="applyCodeChangesBtn" style="background: #2d2d2d; color: white; border-color: #555;">Применить</button>
+                    </div>
+                </div>
+                <textarea id="htmlCodeEditor" class="code-editor" placeholder="Введите HTML/CSS код здесь..."></textarea>
+            </div>
+            <div class="preview-panel">
+                <div class="preview-header">
+                    <span class="material-symbols-outlined" style="font-size: 20px; vertical-align: middle;">preview</span>
+                    Предпросмотр
+                </div>
+                <div class="preview-content" id="codePreview">
+                    <p style="color: #5f6368;">Здесь будет отображаться ваш код</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="mySitesModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">Мои сайты</h3>
+            <span class="close-modal">&times;</span>
+        </div>
+        <div id="sitesList"></div>
+    </div>
+</div>
+
+<div class="modal" id="templatesModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">Выберите шаблон</h3>
+            <span class="close-modal">&times;</span>
+        </div>
+        <div style="display: grid; gap: 12px;">
+            <div class="sidebar-item" data-template="blank">📄 Пустой сайт</div>
+            <div class="sidebar-item" data-template="portfolio">🎨 Портфолио</div>
+            <div class="sidebar-item" data-template="business">🏢 Бизнес</div>
+            <div class="sidebar-item" data-template="blog">📝 Блог</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    class RcodexsBuilder {
+        constructor() {
+            this.blocks = [];
+            this.sites = [];
+            this.currentSiteId = null;
+            this.history = [];
+            this.historyIndex = -1;
+            this.currentTheme = 'light';
+            this.isCodeMode = false;
+            this.init();
+        }
+
+        init() {
+            this.loadSites();
+            this.createNewSite();
+            this.attachEvents();
+            this.generateHTMLCode();
+        }
+
+        attachEvents() {
+            document.getElementById('addTextBlock').onclick = () => this.addBlock('text');
+            document.getElementById('addImageBlock').onclick = () => this.addBlock('image');
+            document.getElementById('addButtonBlock').onclick = () => this.addBlock('button');
+            
+            document.querySelectorAll('[data-block-type]').forEach(el => {
+                el.onclick = () => this.addBlock(el.dataset.blockType);
+            });
+            
+            document.querySelectorAll('[data-theme]').forEach(el => {
+                el.onclick = () => this.changeTheme(el.dataset.theme);
+            });
+            
+            document.getElementById('saveBtn').onclick = () => this.saveCurrentSite();
+            document.getElementById('publishBtn').onclick = () => this.publishSite();
+            document.getElementById('previewBtn').onclick = () => this.preview();
+            document.getElementById('newSiteBtn').onclick = () => this.createNewSite();
+            document.getElementById('mySitesBtn').onclick = () => this.showMySites();
+            document.getElementById('templatesBtn').onclick = () => this.showTemplates();
+            
+            document.getElementById('undoBtn').onclick = () => this.undo();
+            document.getElementById('redoBtn').onclick = () => this.redo();
+            
+            document.getElementById('pageTitle').onchange = () => this.saveToHistory();
+            
+            document.getElementById('copyLinkBtn').onclick = () => this.copyShareLink();
+            document.getElementById('openLinkBtn').onclick = () => this.openShareLink();
+            
+            document.getElementById('visualModeBtn').onclick = () => this.switchToVisualMode();
+            document.getElementById('codeModeBtn').onclick = () => this.switchToCodeMode();
+            
+            document.getElementById('exportCodeBtn').onclick = () => this.exportHTML();
+            document.getElementById('importCodeBtn').onclick = () => document.getElementById('importFile').click();
+            document.getElementById('importFile').onchange = (e) => this.importHTML(e);
+            
+            document.getElementById('applyCodeChangesBtn').onclick = () => this.applyCodeChanges();
+            
+            document.querySelectorAll('[data-template]').forEach(el => {
+                el.onclick = () => {
+                    this.applyTemplate(el.dataset.template);
+                    document.getElementById('templatesModal').style.display = 'none';
+                };
+            });
+        }
+
+        switchToVisualMode() {
+            this.isCodeMode = false;
+            document.getElementById('visualMode').style.display = 'block';
+            document.getElementById('codeMode').style.display = 'none';
+            document.getElementById('visualModeBtn').classList.add('active');
+            document.getElementById('codeModeBtn').classList.remove('active');
+            this.render();
+        }
+
+        switchToCodeMode() {
+            this.isCodeMode = true;
+            document.getElementById('visualMode').style.display = 'none';
+            document.getElementById('codeMode').style.display = 'flex';
+            document.getElementById('codeModeBtn').classList.add('active');
+            document.getElementById('visualModeBtn').classList.remove('active');
+            this.generateHTMLCode();
+        }
+
+        generateHTMLCode() {
+            const html = this.generateFullHTML();
+            document.getElementById('htmlCodeEditor').value = html;
+            this.updateCodePreview(html);
+        }
+
+        generateFullHTML() {
+            let blocksHTML = '';
+            this.blocks.forEach(block => {
+                switch(block.type) {
+                    case 'text':
+                        blocksHTML += `<div style="margin-bottom: 30px;">${block.content}</div>`;
+                        break;
+                    case 'image':
+                        if (block.content && block.content.url) {
+                            blocksHTML += `<div style="margin-bottom: 30px; text-align: center;">
+                                <img src="${block.content.url}" style="max-width: 100%; border-radius: 12px;">
+                            </div>`;
+                        }
+                        break;
+                    case 'button':
+                        if (block.content) {
+                            blocksHTML += `<div style="margin-bottom: 30px; text-align: center;">
+                                <a href="${block.content.url}" style="display: inline-block; padding: 12px 32px; background: #1a73e8; color: white; text-decoration: none; border-radius: 24px;">${block.content.text}</a>
+                            </div>`;
+                        }
+                        break;
+                }
+            });
+            
+            const themeStyles = this.getThemeCSS();
+            
+            return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${document.getElementById('pageTitle').value} | Rcodexs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Google Sans', 'Roboto', sans-serif;
+            ${themeStyles}
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        h1 {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+            color: #5f6368;
+            font-size: 14px;
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 32px; }
+            .container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>${document.getElementById('pageTitle').value}</h1>
+        ${blocksHTML}
+        <div class="footer">
+            <p>Создано в Rcodexs | Конструктор сайтов</p>
+        </div>
+    </div>
+</body>
+</html>`;
+        }
+
+        getThemeCSS() {
+            switch(this.currentTheme) {
+                case 'dark':
+                    return 'background: #1e1e1e; color: #e0e0e0;';
+                case 'colorful':
+                    return 'background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;';
+                default:
+                    return 'background: white; color: #202124;';
+            }
+        }
+
+        updateCodePreview(html) {
+            const preview = document.getElementById('codePreview');
+            preview.innerHTML = html;
+        }
+
+        applyCodeChanges() {
+            const code = document.getElementById('htmlCodeEditor').value;
+            this.updateCodePreview(code);
+            this.showNotification('Код применен к предпросмотру', 'success');
+        }
+
+        exportHTML() {
+            const html = this.generateFullHTML();
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${document.getElementById('pageTitle').value || 'site'}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            this.showNotification('HTML файл экспортирован', 'success');
+        }
+
+        importHTML(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const html = e.target.result;
+                    this.parseHTMLToBlocks(html);
+                    this.showNotification('HTML импортирован и преобразован в блоки', 'success');
+                };
+                reader.readAsText(file);
+            }
+            event.target.value = '';
+        }
+
+        parseHTMLToBlocks(html) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            
+            const title = doc.querySelector('title')?.innerText.replace(' | Rcodexs', '') || 'Импортированный сайт';
+            document.getElementById('pageTitle').value = title;
+            
+            const body = doc.body;
+            const container = body.querySelector('.container') || body;
+            
+            this.blocks = [];
+            
+            const elements = container.children;
+            for (let element of elements) {
+                if (element.tagName === 'H1' && element === container.firstChild) continue;
+                if (element.classList?.contains('footer')) continue;
+                
+                const htmlString = element.outerHTML;
+                this.blocks.push({
+                    id: Date.now() + Math.random(),
+                    type: 'text',
+                    content: htmlString
+                });
+            }
+            
+            if (this.blocks.length === 0) {
+                this.blocks.push({
+                    id: Date.now(),
+                    type: 'text',
+                    content: '<p>Импортированный контент</p>'
+                });
+            }
+            
+            this.render();
+            this.saveToHistory();
+            this.saveCurrentSite();
+        }
+
+        applyTemplate(template) {
+            switch(template) {
+                case 'portfolio':
+                    this.blocks = [
+                        { id: Date.now(), type: 'text', content: '<h1>Мое портфолио</h1><p>Привет! Я креативный дизайнер, создаю уникальные проекты.</p><p>Вот некоторые из моих работ:</p><ul><li>Веб-дизайн для стартапов</li><li>Мобильные приложения</li><li>Брендинг</li></ul>' },
+                        { id: Date.now() + 1, type: 'button', content: { text: 'Связаться со мной', url: '#' } }
+                    ];
+                    document.getElementById('pageTitle').value = 'Портфолио';
+                    break;
+                case 'business':
+                    this.blocks = [
+                        { id: Date.now(), type: 'text', content: '<h1>Наша компания</h1><p>Лидеры в своей области с 2010 года.</p><p>Предлагаем лучшие решения для вашего бизнеса:</p><ul><li>Консалтинг</li><li>Разработка ПО</li><li>Маркетинг</li></ul>' },
+                        { id: Date.now() + 1, type: 'button', content: { text: 'Заказать звонок', url: '#' } }
+                    ];
+                    document.getElementById('pageTitle').value = 'Бизнес';
+                    break;
+                case 'blog':
+                    this.blocks = [
+                        { id: Date.now(), type: 'text', content: '<h1>Мой блог</h1><p>Добро пожаловать в мой личный блог! Здесь я делюсь мыслями и идеями.</p>' },
+                        { id: Date.now() + 1, type: 'text', content: '<h2>Первая запись</h2><p>Это мой первый пост. Скоро здесь будет много интересного!</p>' }
+                    ];
+                    document.getElementById('pageTitle').value = 'Мой блог';
+                    break;
+                default:
+                    this.blocks = [];
+                    document.getElementById('pageTitle').value = 'Мой новый сайт';
+            }
+            this.render();
+            this.saveToHistory();
+            this.saveCurrentSite();
+            if (this.isCodeMode) this.generateHTMLCode();
+            this.showNotification(`Шаблон "${template}" применен`, 'success');
+        }
+
+        createNewSite() {
+            this.currentSiteId = 'rcodexs_' + Date.now();
+            this.blocks = [];
+            document.getElementById('pageTitle').value = 'Мой новый сайт';
+            document.getElementById('shareLinkContainer').style.display = 'none';
+            this.render();
+            this.saveToHistory();
+            this.saveCurrentSite();
+            this.showNotification('Новый сайт создан', 'success');
+        }
+
+        addBlock(type) {
+            const newBlock = {
+                id: Date.now(),
+                type: type,
+                content: this.getDefaultContent(type)
+            };
+            this.blocks.push(newBlock);
+            this.render();
+            this.saveToHistory();
+            this.saveCurrentSite();
+            if (this.isCodeMode) this.generateHTMLCode();
+        }
+
+        getDefaultContent(type) {
+            switch(type) {
+                case 'text':
+                    return '<p>Введите ваш текст здесь. Дважды кликните для редактирования.</p>';
+                case 'image':
+                    return { url: null, alt: 'Изображение' };
+                case 'button':
+                    return { text: 'Нажми меня', url: '#' };
+                default:
+                    return '';
+            }
+        }
+
+        updateBlockContent(id, content) {
+            const block = this.blocks.find(b => b.id == id);
+            if (block) {
+                block.content = content;
+                this.render();
+                this.saveToHistory();
+                this.saveCurrentSite();
+                if (this.isCodeMode) this.generateHTMLCode();
+            }
+        }
+
+        deleteBlock(id) {
+            this.blocks = this.blocks.filter(b => b.id != id);
+            this.render();
+            this.saveToHistory();
+            this.saveCurrentSite();
+            if (this.isCodeMode) this.generateHTMLCode();
+            this.showNotification('Блок удален', 'success');
+        }
+
+        duplicateBlock(id) {
+            const original = this.blocks.find(b => b.id == id);
+            if (original) {
+                const duplicate = {
+                    ...original,
+                    id: Date.now(),
+                    content: JSON.parse(JSON.stringify(original.content))
+                };
+                const index = this.blocks.findIndex(b => b.id == id);
+                this.blocks.splice(index + 1, 0, duplicate);
+                this.render();
+                this.saveToHistory();
+                this.saveCurrentSite();
+                if (this.isCodeMode) this.generateHTMLCode();
+                this.showNotification('Блок дублирован', 'success');
+            }
+        }
+
+        moveBlock(dragId, dropId) {
+            const dragIndex = this.blocks.findIndex(b => b.id == dragId);
+            const dropIndex = this.blocks.findIndex(b => b.id == dropId);
+            if (dragIndex !== -1 && dropIndex !== -1) {
+                const [removed] = this.blocks.splice(dragIndex, 1);
+                this.blocks.splice(dropIndex, 0, removed);
+                this.render();
+                this.saveToHistory();
+                this.saveCurrentSite();
+                if (this.isCodeMode) this.generateHTMLCode();
+            }
+        }
+
+        render() {
+            const container = document.getElementById('blocksContainer');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            this.blocks.forEach(block => {
+                const blockElement = this.createBlockElement(block);
+                container.appendChild(blockElement);
+            });
+            
+            this.applyTheme();
+        }
+
+        createBlockElement(block) {
+            const div = document.createElement('div');
+            div.className = 'block';
+            div.setAttribute('data-id', block.id);
+            div.draggable = true;
+            
+            const actions = document.createElement('div');
+            actions.className = 'block-actions';
+            actions.innerHTML = `
+                <button class="block-action delete" data-id="${block.id}">Удалить</button>
+                <button class="block-action duplicate" data-id="${block.id}">Дублировать</button>
+            `;
+            div.appendChild(actions);
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = `${block.type}-block`;
+            
+            switch(block.type) {
+                case 'text':
+                    const textDiv = document.createElement('div');
+                    textDiv.className = 'text-block';
+                    textDiv.setAttribute('contenteditable', 'true');
+                    textDiv.innerHTML = block.content;
+                    textDiv.onblur = (e) => {
+                        this.updateBlockContent(block.id, e.target.innerHTML);
+                    };
+                    contentDiv.appendChild(textDiv);
+                    break;
+                    
+                case 'image':
+                    if (block.content && block.content.url) {
+                        contentDiv.innerHTML = `<img src="${block.content.url}" class="image-preview" style="max-width:100%"><br>
+                                                <button class="btn-outline" style="margin-top:12px">Изменить изображение</button>`;
+                    } else {
+                        contentDiv.innerHTML = `<div class="image-placeholder">
+                                                    <span class="material-symbols-outlined" style="font-size:48px">add_photo_alternate</span>
+                                                    <p>Нажмите для загрузки изображения</p>
+                                                </div>`;
+                    }
+                    contentDiv.onclick = () => this.uploadImage(block.id);
+                    break;
+                    
+                case 'button':
+                    const btnContent = block.content || { text: 'Кнопка', url: '#' };
+                    contentDiv.innerHTML = `
+                        <a href="${btnContent.url}" class="custom-button" target="_blank">${btnContent.text}</a>
+                        <div style="margin-top:12px">
+                            <input type="text" placeholder="Текст кнопки" value="${btnContent.text}" 
+                                   style="padding:8px; margin-right:8px; border:1px solid #e0e0e0; border-radius:8px;">
+                            <input type="text" placeholder="Ссылка" value="${btnContent.url}"
+                                   style="padding:8px; border:1px solid #e0e0e0; border-radius:8px;">
+                        </div>
+                    `;
+                    const inputs = contentDiv.querySelectorAll('input');
+                    inputs[0].onchange = (e) => {
+                        this.updateBlockContent(block.id, { ...btnContent, text: e.target.value });
+                    };
+                    inputs[1].onchange = (e) => {
+                        this.updateBlockContent(block.id, { ...btnContent, url: e.target.value });
+                    };
+                    break;
+            }
+            
+            div.appendChild(contentDiv);
+            
+            div.ondragstart = (e) => {
+                e.dataTransfer.setData('text/plain', block.id);
+                div.classList.add('dragging');
+            };
+            div.ondragend = () => div.classList.remove('dragging');
+            div.ondragover = (e) => e.preventDefault();
+            div.ondrop = (e) => {
+                e.preventDefault();
+                const dragId = e.dataTransfer.getData('text/plain');
+                const dropId = block.id;
+                if (dragId !== dropId) {
+                    this.moveBlock(parseInt(dragId), parseInt(dropId));
+                }
+            };
+            
+            actions.querySelector('.delete').onclick = () => this.deleteBlock(block.id);
+            actions.querySelector('.duplicate').onclick = () => this.duplicateBlock(block.id);
+            
+            return div;
+        }
+
+        uploadImage(blockId) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        const block = this.blocks.find(b => b.id == blockId);
+                        if (block) {
+                            block.content = { url: event.target.result, alt: file.name };
+                            this.render();
+                            this.saveToHistory();
+                            this.saveCurrentSite();
+                            if (this.isCodeMode) this.generateHTMLCode();
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+
+        changeTheme(theme) {
+            this.currentTheme = theme;
+            this.applyTheme();
+            this.saveCurrentSite();
+            if (this.isCodeMode) this.generateHTMLCode();
+        }
+
+        applyTheme() {
+            const body = document.body;
+            const canvas = document.querySelector('.canvas');
+            
+            switch(this.currentTheme) {
+                case 'dark':
+                    body.style.background = '#1e1e1e';
+                    body.style.color = '#e0e0e0';
+                    if(canvas) canvas.style.background = '#2d2d2d';
+                    document.querySelectorAll('.block').forEach(b => {
+                        b.style.background = '#3d3d3d';
+                        b.style.borderColor = '#4d4d4d';
+                    });
+                    break;
+                case 'colorful':
+                    body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                    body.style.color = '#fff';
+                    if(canvas) canvas.style.background = 'rgba(255,255,255,0.95)';
+                    document.querySelectorAll('.block').forEach(b => {
+                        b.style.background = 'white';
+                        b.style.borderColor = '#e0e0e0';
+                    });
+                    break;
+                default:
+                    body.style.background = '#ffffff';
+                    body.style.color = '#202124';
+                    if(canvas) canvas.style.background = 'white';
+                    document.querySelectorAll('.block').forEach(b => {
+                        b.style.background = 'white';
+                        b.style.borderColor = '#e0e0e0';
+                    });
+            }
+        }
+
+        saveCurrentSite() {
+            const siteData = {
+                id: this.currentSiteId,
+                title: document.getElementById('pageTitle').value,
+                blocks: this.blocks,
+                theme: this.currentTheme,
+                status: 'draft',
+                lastModified: new Date().toISOString()
+            };
+            
+            const existingIndex = this.sites.findIndex(s => s.id === this.currentSiteId);
+            if (existingIndex !== -1) {
+                this.sites[existingIndex] = siteData;
+            } else {
+                this.sites.push(siteData);
+            }
+            
+            localStorage.setItem('rcodexs_sites', JSON.stringify(this.sites));
+            this.showNotification('Сайт сохранен', 'success');
+        }
+
+        loadSite(siteId) {
+            const site = this.sites.find(s => s.id == siteId);
+            if (site) {
+                this.currentSiteId = site.id;
+                this.blocks = site.blocks || [];
+                document.getElementById('pageTitle').value = site.title || 'Мой сайт';
+                this.currentTheme = site.theme || 'light';
+                this.render();
+                this.saveToHistory();
+                this.showNotification('Сайт загружен', 'success');
+                if (this.isCodeMode) this.generateHTMLCode();
+            }
+        }
+
+        publishSite() {
+            const siteUrl = `${window.location.origin}${window.location.pathname}?id=${this.currentSiteId}`;
+            document.getElementById('shareLinkContainer').style.display = 'flex';
+            document.getElementById('shareLink').value = siteUrl;
+            this.showNotification(`Сайт опубликован! Ссылка скопирована`, 'success');
+            this.copyShareLink();
+        }
+
+        copyShareLink() {
+            const linkInput = document.getElementById('shareLink');
+            if (linkInput.value) {
+                linkInput.select();
+                document.execCommand('copy');
+                this.showNotification('Ссылка скопирована!', 'success');
+            }
+        }
+
+        openShareLink() {
+            const link = document.getElementById('shareLink').value;
+            if (link) window.open(link, '_blank');
+        }
+
+        showMySites() {
+            const modal = document.getElementById('mySitesModal');
+            const sitesList = document.getElementById('sitesList');
+            
+            sitesList.innerHTML = '<div class="sites-list"></div>';
+            const listContainer = sitesList.querySelector('.sites-list');
+            
+            if (this.sites.length === 0) {
+                listContainer.innerHTML = '<p style="text-align:center; padding:40px;">У вас пока нет сайтов.</p>';
+            } else {
+                this.sites.forEach(site => {
+                    const siteCard = document.createElement('div');
+                    siteCard.className = 'site-card';
+                    siteCard.style.cssText = 'border:1px solid #e0e0e0; border-radius:12px; padding:16px; margin-bottom:12px;';
+                    siteCard.innerHTML = `
+                        <h4>${site.title || 'Без названия'}</h4>
+                        <p>${new Date(site.lastModified).toLocaleString()}</p>
+                        <div style="margin-top:12px;">
+                            <button class="btn btn-outline load-site" data-id="${site.id}">Редактировать</button>
+                            <button class="btn btn-outline delete-site" data-id="${site.id}" style="margin-left:8px; color:#d93025;">Удалить</button>
+                        </div>
+                    `;
+                    listContainer.appendChild(siteCard);
+                });
+            }
+            
+            listContainer.querySelectorAll('.load-site').forEach(btn => {
+                btn.onclick = () => {
+                    this.loadSite(btn.dataset.id);
+                    modal.style.display = 'none';
+                };
+            });
+            
+            listContainer.querySelectorAll('.delete-site').forEach(btn => {
+                btn.onclick = () => {
+                    if (confirm('Удалить сайт?')) {
+                        this.sites = this.sites.filter(s => s.id != btn.dataset.id);
+                        localStorage.setItem('rcodexs_sites', JSON.stringify(this.sites));
+                        this.showMySites();
+                        if (this.currentSiteId == btn.dataset.id) this.createNewSite();
+                        this.showNotification('Сайт удален', 'success');
+                    }
+                };
+            });
+            
+            modal.style.display = 'flex';
+            document.querySelector('#mySitesModal .close-modal').onclick = () => modal.style.display = 'none';
+        }
+
+        showTemplates() {
+            const modal = document.getElementById('templatesModal');
+            modal.style.display = 'flex';
+            document.querySelector('#templatesModal .close-modal').onclick = () => modal.style.display = 'none';
+        }
+
+        preview() {
+            const html = this.generateFullHTML();
+            const previewWindow = window.open('', '_blank');
+            previewWindow.document.write(html);
+            previewWindow.document.close();
+        }
+
+        loadSites() {
+            const saved = localStorage.getItem('rcodexs_sites');
+            if (saved) this.sites = JSON.parse(saved);
+            else this.sites = [];
+        }
+
+        saveToHistory() {
+            const state = {
+                blocks: JSON.parse(JSON.stringify(this.blocks)),
+                title: document.getElementById('pageTitle').value
+            };
+            this.history = this.history.slice(0, this.historyIndex + 1);
+            this.history.push(state);
+            this.historyIndex++;
+        }
+
+        undo() {
+            if (this.historyIndex > 0) {
+                this.historyIndex--;
+                this.loadHistoryState(this.history[this.historyIndex]);
+            }
+        }
+
+        redo() {
+            if (this.historyIndex < this.history.length - 1) {
+                this.historyIndex++;
+                this.loadHistoryState(this.history[this.historyIndex]);
+            }
+        }
+
+        loadHistoryState(state) {
+            this.blocks = state.blocks;
+            document.getElementById('pageTitle').value = state.title;
+            this.render();
+        }
+
+        showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#1a73e8' : '#d93025'};
+                color: white;
+                padding: 12px 24px;
+                border-radius: 8px;
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+    }
+
+    const builder = new RcodexsBuilder();
+    window.builder = builder;
+</script>
+</body>
+</html>
